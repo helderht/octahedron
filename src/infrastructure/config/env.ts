@@ -1,6 +1,6 @@
 import { envSchema } from './env-schema.js'
 
-const envParsed = envSchema.safeParse(process.env)
-if (!envParsed) process.exit(1)
+const parsedEnv = envSchema.safeParse(process.env)
+if (!parsedEnv.success) process.exit(1)
 
-export const env = envParsed.data
+export const env = parsedEnv.data
