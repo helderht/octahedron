@@ -1,3 +1,21 @@
-import { logger } from './infrastructure/logs/pino.js'
+import morgan from 'morgan'
+import cors from 'cors'
+import express from 'express'
+import { createServer } from 'node:http'
 
-logger.info('hello world...!')
+import { env } from './infrastructure/config/env.js'
+import { logger } from './infrastructure/logs/pino.js'
+import { appRouter } from './infrastructure/routes/app-routes.js'
+
+const app = express()
+app
+  .set('port', env.PORT)
+  .use(morgan('dev'))
+  .use(cors({ origin: '*', credentials: true }))
+  .use(express.json())
+  .use('/api', appRouter)
+
+const server = createServer(app)
+server.listen(app.get('port'), () => {
+  logger.info('< server ok >')
+})
