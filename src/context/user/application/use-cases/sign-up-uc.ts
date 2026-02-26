@@ -22,7 +22,6 @@ export class SignUpUseCase {
 
     const user = await this._iUserRepo.findUserByEmail(payload.email)
     if (user) {
-      logger.info({ user: user })
       return failure(new Error('email is already exist'))
     }
     const status: UserStatus = 'inactive'

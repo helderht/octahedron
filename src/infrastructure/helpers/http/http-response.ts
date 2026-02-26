@@ -1,18 +1,18 @@
 import type { Response } from 'express'
-import type { HttpResponse } from './http-response-dto.js'
+import type { ErrorResponse, SuccessResponse } from './http-response-dto.js'
 
 export function sendSuccess<T>(
-  res: Response<HttpResponse<T>>,
+  res: Response<SuccessResponse<T>>,
   data: T,
   statusCode = 200
 ): Response {
-  return res.status(statusCode).json({ success: true, data })
+  return res.status(statusCode).json({ data })
 }
 
 export function sendError(
-  res: Response<HttpResponse<null>>,
+  res: Response<ErrorResponse>,
   errors: Array<{ msg: string }>,
   statusCode = 400
 ): Response {
-  return res.status(statusCode).json({ success: false, errors })
+  return res.status(statusCode).json({ errors })
 }

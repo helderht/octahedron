@@ -1,5 +1,7 @@
-export interface HttpResponse<T> {
-  success: boolean
-  data?: T
-  errors?: Array<{ msg: string }>
+export interface SuccessResponse<T> {
+  data: T
+}
+
+export interface ErrorResponse {
+  errors: Array<{ msg: string }>
 }
