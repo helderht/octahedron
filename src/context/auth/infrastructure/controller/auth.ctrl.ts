@@ -14,7 +14,7 @@ export class AuthController {
       if (!signInResult.ok) {
         res.clearCookie('access_token', { httpOnly: true, secure: false, sameSite: 'strict' })
         res.clearCookie('refresh_token', { httpOnly: true, secure: false, sameSite: 'strict' })
-        return sendError(res, [{ msg: signInResult.error.message }])
+        return sendError(res, [{ msg: signInResult.error.message }], 401)
       }
 
       res.cookie('access_token', signInResult.value.accessToken, {
@@ -30,9 +30,9 @@ export class AuthController {
         sameSite: 'strict',
         maxAge: 1000 * 60 * 60
       })
-      return sendSuccess(res, { msg: 'successfuly authentication' })
+      return sendSuccess(res, { msg: 'successfuly authentication' }, 200)
     } catch (error) {
-      return sendError(res, [{ msg: 'infraestructure uexpected error' }])
+      return sendError(res, [{ msg: 'infraestructure uexpected error' }], 500)
     }
   }
 }
