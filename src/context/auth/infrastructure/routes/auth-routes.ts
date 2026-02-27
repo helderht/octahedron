@@ -4,7 +4,7 @@ import { SignInUseCase } from '../../application/use-cases/sign-in-uc.js'
 import { AuthRepositoryPG } from '../persistence/auth-repository-pg.js'
 import { PasswordServiceArgon2 } from '../services/password-service-argon2.js'
 import { TokenServiceJWT } from '../services/token-service-jwt.js'
-import { signInValidation } from '../../../../infrastructure/middlewares/context/auth/sign-in-midleware.js'
+import { signInValidation } from '../../../../infrastructure/middlewares/context/auth/sign-in-middleware.js'
 import { fieldsValidation } from '../../../../infrastructure/middlewares/global/fields-middleware.js'
 
 /* repositories */
