@@ -1,4 +1,3 @@
-import { logger } from '../../../../infrastructure/logs/pino.js'
 import { failure, success, type Result } from '../../../../kernel/common/result.js'
 import { User } from '../../domain/entities/user-entity.js'
 import type { IUserRepository } from '../../domain/repositories/iuser-repo.js'
