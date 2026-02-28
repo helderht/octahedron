@@ -11,12 +11,12 @@ const app = express()
 app
   .set('port', env.PORT)
   .use(morgan('dev'))
-  .use(cors({ origin: '*', credentials: true }))
+  .use(cors({ origin: env.CORS_ORIGIN, credentials: true }))
   .use(express.json())
   .use(cookieParser())
   .use('/api', appRouter)
 
 const server = createServer(app)
 server.listen(app.get('port'), () => {
-  logger.info('< server ok >')
+  logger.info('<- server ok ->')
 })

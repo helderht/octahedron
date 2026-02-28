@@ -8,7 +8,8 @@ const envSchema = z.object({
   USER_DB: z.string(),
   PASS_DB: z.string(),
   NAME_DB: z.string(),
-  SECRET_KEY: z.string()
+  SECRET_KEY: z.string(),
+  CORS_ORIGIN: z.string()
 })
 
 export { envSchema }
