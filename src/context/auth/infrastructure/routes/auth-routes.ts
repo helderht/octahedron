@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { AuthController } from '../controller/auth.ctrl.js'
+import { AuthController } from '../controller/auth.controller.js'
 import { SignInUseCase } from '../../application/use-cases/sign-in-uc.js'
 import { AuthRepositoryPG } from '../persistence/auth-repository-pg.js'
 import { PasswordServiceArgon2 } from '../services/password-service-argon2.js'

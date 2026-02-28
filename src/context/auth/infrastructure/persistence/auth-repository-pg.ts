@@ -1,6 +1,6 @@
 import { pool } from '../../../../infrastructure/db/pg.js'
 import { Auth } from '../../domain/entities/auth-entity.js'
-import type { IAuthRepository } from '../../domain/repositories/iauth-pository.js'
+import type { IAuthRepository } from '../../domain/repositories/iauth-repository.js'
 import { authQueries } from '../cqrs/auth-query.js'
 
 export class AuthRepositoryPG implements IAuthRepository {

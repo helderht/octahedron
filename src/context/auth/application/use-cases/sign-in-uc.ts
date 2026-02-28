@@ -1,5 +1,5 @@
 import { failure, success, type Result } from '../../../../kernel/common/result.js'
-import type { IAuthRepository } from '../../domain/repositories/iauth-pository.js'
+import type { IAuthRepository } from '../../domain/repositories/iauth-repository.js'
 import type { IPasswordService } from '../../domain/services/ipassword-service.js'
 import type { ITokenService } from '../../domain/services/itoken-service.js'
 import type { AuthDTO, SignInDTO } from '../dtos/auth.dtos.js'
