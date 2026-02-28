@@ -1,4 +1,3 @@
-import { logger } from '../../../../infrastructure/logs/pino.js'
 import { failure, success, type Result } from '../../../../kernel/common/result.js'
 import type { IAuthRepository } from '../../domain/repositories/iauth-pository.js'
 import type { IPasswordService } from '../../domain/services/ipassword-service.js'
