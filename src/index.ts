@@ -2,7 +2,7 @@ import morgan from 'morgan'
 import cors from 'cors'
 import express from 'express'
 import { createServer } from 'node:http'
-
+import cookieParser from 'cookie-parser'
 import { env } from './infrastructure/config/env.js'
 import { logger } from './infrastructure/logs/pino.js'
 import { appRouter } from './infrastructure/routes/app-routes.js'
@@ -13,6 +13,7 @@ app
   .use(morgan('dev'))
   .use(cors({ origin: '*', credentials: true }))
   .use(express.json())
+  .use(cookieParser())
   .use('/api', appRouter)
 
 const server = createServer(app)

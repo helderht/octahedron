@@ -23,10 +23,12 @@ export class UserController {
   }
 
   userInfo = async (req: Request, res: Response) => {
-    const payload = req.params.id as string
+    const payload = req.auth
+    if (!payload) return sendError(res, [{ msg: 'not found credentials' }], 401)
 
+    const { id } = payload
     try {
-      const meResult = await this._userInfoUC.execute(payload)
+      const meResult = await this._userInfoUC.execute(id)
       if (!meResult.ok) return sendError(res, [{ msg: meResult.error.message }], 404)
 
       sendSuccess(res, { user: meResult.value }, 200)
