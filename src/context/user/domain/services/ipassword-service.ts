@@ -1,3 +1,3 @@
-export interface IUserPasswordService {
+export interface IPasswordService {
   encryptPassword(password: string): Promise<string>
 }

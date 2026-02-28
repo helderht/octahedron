@@ -1,4 +1,4 @@
-import type { IUserRepository } from '../../domain/repositories/iuser-repo.js'
+import type { IUserRepository } from '../../domain/repositories/iuser-repository.js'
 import { pool } from '../../../../infrastructure/db/pg.js'
 import { User } from '../../domain/entities/user-entity.js'
 import { userCommands } from '../cqrs/user-commands.js'

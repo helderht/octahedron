@@ -2,8 +2,8 @@ import { Router } from 'express'
 import { UserController } from '../controllers/user-ctrl.js'
 import { SignUpUseCase } from '../../application/use-cases/sign-up-uc.js'
 import { UserRepositoryPG } from '../persistence/user-repo-pg.js'
-import { UserIdServiceCrypto } from '../services/user-id-service-crypto.js'
-import { UserPasswordServiceArgon2 } from '../services/user-password-service-crypt.js'
+import { IdServiceCrypto } from '../services/id-service-crypto.js'
+import { PasswordServiceArgon2 } from '../services/password-service-crypt.js'
 import { signUpValidation } from '../../../../infrastructure/middlewares/context/user/sign-up-middleware.js'
 import { fieldsValidation } from '../../../../infrastructure/middlewares/global/fields-middleware.js'
 import { UserInfoUseCase } from '../../application/use-cases/user-info-uc.js'
@@ -12,8 +12,8 @@ import { UserInfoUseCase } from '../../application/use-cases/user-info-uc.js'
 const userRepoPG = new UserRepositoryPG()
 
 /* services */
-const userIdSrvCrypto = new UserIdServiceCrypto()
-const userPasswordSrvArgon2 = new UserPasswordServiceArgon2()
+const userIdSrvCrypto = new IdServiceCrypto()
+const userPasswordSrvArgon2 = new PasswordServiceArgon2()
 
 /* use cases */
 const signUpUC = new SignUpUseCase(userRepoPG, userIdSrvCrypto, userPasswordSrvArgon2)

@@ -1,8 +1,8 @@
 import { failure, success, type Result } from '../../../../kernel/common/result.js'
 import { User } from '../../domain/entities/user-entity.js'
-import type { IUserRepository } from '../../domain/repositories/iuser-repo.js'
-import type { IUserIdService } from '../../domain/services/iuser-id-service.js'
-import type { IUserPasswordService } from '../../domain/services/iuser-password-service.js'
+import type { IUserRepository } from '../../domain/repositories/iuser-repository.js'
+import type { IIdService } from '../../domain/services/iid-service.js'
+import type { IPasswordService } from '../../domain/services/ipassword-service.js'
 import type { UserRole } from '../../domain/value-objects/role-vo.js'
 import type { UserStatus } from '../../domain/value-objects/status-vo.js'
 import type { SignUpDTO } from '../dtos/user-dtos.js'
@@ -10,8 +10,8 @@ import type { SignUpDTO } from '../dtos/user-dtos.js'
 export class SignUpUseCase {
   constructor(
     private readonly _iUserRepo: IUserRepository,
-    private readonly _iUserIdService: IUserIdService,
-    private readonly _iUserPasswordService: IUserPasswordService
+    private readonly _iUserIdService: IIdService,
+    private readonly _iUserPasswordService: IPasswordService
   ) {}
 
   execute = async (payload: SignUpDTO): Promise<Result<void, Error>> => {

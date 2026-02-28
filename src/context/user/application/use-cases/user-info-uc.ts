@@ -1,5 +1,5 @@
 import { failure, success, type Result } from '../../../../kernel/common/result.js'
-import type { IUserRepository } from '../../domain/repositories/iuser-repo.js'
+import type { IUserRepository } from '../../domain/repositories/iuser-repository.js'
 
 export class UserInfoUseCase {
   constructor(private readonly _iuserRepo: IUserRepository) {}
