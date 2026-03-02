@@ -40,6 +40,13 @@ export class AuthController {
     }
   }
 
+  session = async (req: Request, res: Response) => {
+    const payload = req.auth
+    if (!payload) return sendError(res, [{ msg: 'access denied' }], 400)
+
+    sendSuccess(res, { authenticate: true, msg: 'access allowed' }, 200)
+  }
+
   refresh = (req: Request, res: Response) => {
     const payload = req.cookies.refresh_token
 

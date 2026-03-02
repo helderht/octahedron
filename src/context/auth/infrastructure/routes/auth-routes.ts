@@ -7,16 +7,17 @@ import { TokenServiceJWT } from '../services/token-service-jwt.js'
 import { signInValidation } from '../../../../infrastructure/middlewares/context/auth/sign-in-middleware.js'
 import { fieldsValidation } from '../../../../infrastructure/middlewares/global/fields-middleware.js'
 import { RefreshUseCase } from '../../application/use-cases/refresh-uc.js'
+import { authenticate } from '../../../../infrastructure/middlewares/global/authenticate-middleware.js'
 
 /* repositories */
-const authRepo = new AuthRepositoryPG()
+const authRepoPG = new AuthRepositoryPG()
 
 /* services */
 const passwordSrv = new PasswordServiceArgon2()
 const tokenSrv = new TokenServiceJWT()
 
 /* use cases */
-const signInUC = new SignInUseCase(authRepo, passwordSrv, tokenSrv)
+const signInUC = new SignInUseCase(authRepoPG, passwordSrv, tokenSrv)
 const refreshUC = new RefreshUseCase(tokenSrv)
 
 /* controller */
@@ -26,5 +27,6 @@ const authCtrl = new AuthController(signInUC, refreshUC)
 const authRouter = Router()
 authRouter.post('/auth/sign-in', signInValidation, fieldsValidation, authCtrl.signIn)
 authRouter.get('/auth/refresh', authCtrl.refresh)
+authRouter.get('/auth/session', authenticate(tokenSrv, authRepoPG), authCtrl.session)
 
 export { authRouter }

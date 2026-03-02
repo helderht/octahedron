@@ -12,7 +12,24 @@ export class AuthRepositoryPG implements IAuthRepository {
     const authFound = Auth.create({
       id: auth.rows[0].id,
       email: auth.rows[0].email,
-      password: auth.rows[0].password
+      password: auth.rows[0].password,
+      status: auth.rows[0].status,
+      role: auth.rows[0].role
+    })
+    return authFound
+  }
+
+  async findAuthById(id: string): Promise<Auth | null> {
+    const auth = await pool.query(authQueries.findAuthById, [id])
+
+    if (auth.rows.length === 0) return null
+
+    const authFound = Auth.create({
+      id: auth.rows[0].id,
+      email: auth.rows[0].email,
+      password: auth.rows[0].password,
+      status: auth.rows[0].status,
+      role: auth.rows[0].role
     })
     return authFound
   }
